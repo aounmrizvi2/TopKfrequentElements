@@ -1,0 +1,26 @@
+vector<int> topKFrequent(vector<int>& numbers, int k) {
+    sort(numbers.begin(), numbers.end());
+
+    vector<pair<int,int>> counts; // {number, frequency}
+    int i = 0;
+    int n = numbers.size();
+
+    while (i < n) {
+        int current = numbers[i];
+        int count = 0;
+        while (i < n && numbers[i] == current) {
+            count++;
+            i++;
+        }
+        counts.push_back({current, count});
+    }
+    sort(counts.begin(), counts.end(), [](pair<int,int> a, pair<int,int> b){
+        return a.second > b.second; // sort by frequency descending
+    });
+    vector<int> result;
+    for (int j = 0; j < k; j++) {
+        result.push_back(counts[j].first);
+    }
+
+    return result;
+}
